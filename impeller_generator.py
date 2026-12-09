@@ -1,34 +1,4 @@
 """
-impeller_generator.py - size a centrifugal impeller from performance targets
-and build it in CATIA V5 with pycatia.
-
-    python impeller_generator.py
-
-Answer the prompts in the terminal; press Enter to keep the value in [brackets].
-Each run:
-  1. Machine: fan / blower (air, pressure rise in Pa) or compressor (air,
-     pressure ratio).
-  2. Duty: flow, pressure, speed, number of blades, splitters.
-  3. The script sizes the impeller and prints dimensions, blade angles and
-     design checks.
-  4. You can change any dimension or angle; performance is recalculated.
-  5. It builds the model in CATIA and can save the CATPart plus a report.
-
-Method: 1D mean-line preliminary sizing (textbook first design pass).
-  * Work input  fan:        dh0 = dp / (rho * eta)
-                compressor: dh0 = cp * T01 * (PR^((k-1)/k) - 1) / eta
-  * Outlet: Wiesner slip factor  sigma = 1 - sqrt(cos b2) / Z^0.7  (with its
-    radius-ratio limit), chosen absolute outlet flow angle a2 and backsweep b2:
-        phi2 = sigma / (tan a2 + tan b2),   psi = phi2 * tan a2,   U2 = sqrt(dh0 / psi)
-  * Inlet: shroud diameter picked for the lowest relative velocity (Mach number)
-    at the shroud; hub diameter from the hub/tip ratio or the shaft bore.
-  * Outlet width b2 from continuity, with blade and boundary-layer blockage.
-  * Axial length: shroud turns through about a quarter circle,
-    Lz = b2 + 1.2 * (r2 - r1tip).
-  * Blade angles: inlet = relative flow angle (zero incidence); outlet = backsweep.
-    The blade shape (wrap angle along the flow path) is built from these angles.
-Confirm a final design with CFD and tests before making parts.
-
 Requirements: CATIA V5 running, `pip install -U pycatia`. Only the build step
 needs CATIA; the calculation runs anywhere.
 """
